@@ -2,11 +2,11 @@ FROM wordpress:cli-php8.3 AS cli
 FROM wordpress:php8.3-apache
 COPY --from=cli /usr/local/bin/wp /usr/local/bin/wp
 COPY plugins/woocommerce /usr/src/wordpress/wp-content/plugins/woocommerce
-COPY audit/woocommerce-vendor.tar.gz /tmp/woocommerce-vendor.tar.gz
-RUN echo '5df876ad1ccd2e2a9412020f53fb90403d4de8c84f9cdd80d0a4a766a8433ca4  /tmp/woocommerce-vendor.tar.gz' | sha256sum -c - \
-    && tar -xzf /tmp/woocommerce-vendor.tar.gz -C /usr/src/wordpress/wp-content/plugins/woocommerce \
+COPY audit/woocommerce-generated.tar.gz /tmp/woocommerce-generated.tar.gz
+RUN echo '84c78eb4a2fb1fa69f74f79f97b8b344d1e48a70a1bb297fbc2a9750ee769185  /tmp/woocommerce-generated.tar.gz' | sha256sum -c - \
+    && tar -xzf /tmp/woocommerce-generated.tar.gz -C /usr/src/wordpress/wp-content/plugins/woocommerce \
     && php /usr/src/wordpress/wp-content/plugins/woocommerce/bin/generate-feature-config.php \
-    && rm /tmp/woocommerce-vendor.tar.gz
+    && rm /tmp/woocommerce-generated.tar.gz
 COPY audit/woocommerce-gateway-stripe.zip /tmp/stripe.zip
 RUN echo '4664f14f85f8559bbc219278054af8883eeacc9d1a59de695eea37064e371df9  /tmp/stripe.zip' | sha256sum -c - \
     && php -r '$z = new ZipArchive(); if ($z->open("/tmp/stripe.zip") !== true || !$z->extractTo("/usr/src/wordpress/wp-content/plugins")) { exit(1); } $z->close();' \
