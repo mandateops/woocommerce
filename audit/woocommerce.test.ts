@@ -46,7 +46,7 @@ test("WooCommerce reconciles a partial refund after the provider reply is lost",
     const original = await provider.seedCollection({
       ...scope, action: Action.Collection, reference: "ch_audit_order_1", amountMinor: "2500",
     });
-    await request(app, `/wp-json/audit/v1/orders/${reference}/seed`, "POST", { transaction: original.effectId });
+    await request(app, `/wp-json/audit/v1/orders/${reference}/seed`, "POST", { transaction: original.effectId.replace(/^pi_/, "ch_") });
     await refund.bindProviderPayment(original.effectId);
     await refund.bindOriginalPayment(original.effectId);
     await faults.loseResponseAfterCommit({ payment: refund, mode: FaultMode.CutConnection });
