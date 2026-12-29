@@ -1,0 +1,2 @@
+suite: cd audit && bun install --frozen-lockfile && bun run test:audit
+stack: docker-compose.audit.yml

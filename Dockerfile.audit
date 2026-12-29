@@ -1,0 +1,22 @@
+FROM composer:2 AS dependencies
+ENV COMPOSER_ALLOW_SUPERUSER=1
+WORKDIR /src
+COPY plugins/woocommerce /src/plugins/woocommerce
+COPY packages/php /src/packages/php
+WORKDIR /src/plugins/woocommerce
+RUN composer install --no-dev --no-interaction --prefer-dist --no-scripts --ignore-platform-reqs \
+    && php bin/generate-feature-config.php
+
+FROM wordpress:cli-php8.3 AS cli
+FROM wordpress:php8.3-apache
+COPY --from=cli /usr/local/bin/wp /usr/local/bin/wp
+COPY --from=dependencies /src/plugins/woocommerce /usr/src/wordpress/wp-content/plugins/woocommerce
+COPY audit/woocommerce-gateway-stripe.zip /tmp/stripe.zip
+RUN echo '4664f14f85f8559bbc219278054af8883eeacc9d1a59de695eea37064e371df9  /tmp/stripe.zip' | sha256sum -c - \
+    && php -r '$z = new ZipArchive(); if ($z->open("/tmp/stripe.zip") !== true || !$z->extractTo("/usr/src/wordpress/wp-content/plugins")) { exit(1); } $z->close();' \
+    && rm /tmp/stripe.zip
+COPY audit/bridge.php /usr/src/wordpress/wp-content/mu-plugins/audit-bridge.php
+COPY audit/setup.php /opt/audit-setup.php
+COPY audit/start.sh /usr/local/bin/audit-start
+RUN chmod 755 /usr/local/bin/audit-start
+ENTRYPOINT ["/usr/local/bin/audit-start"]

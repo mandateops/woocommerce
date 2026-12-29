@@ -1,0 +1,24 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "woocommerce-mandateops-audit",
+      "devDependencies": {
+        "@mandateops/audit": "0.7.36",
+        "@mandateops/cli": "0.7.36",
+      },
+    },
+  },
+  "packages": {
+    "@mandateops/audit": ["@mandateops/audit@0.7.36", "", { "peerDependencies": { "@types/bun": ">=1.4.4" }, "optionalPeers": ["@types/bun"] }, "sha512-ZjoCXhqgdZHy+9QeT6tfCPXvZjPTDULJDRcT2JpYWeH15X9gOo+zZmpyMG1Ywk6yzIX+BOfOi0AYbk5Ex9bBog=="],
+
+    "@mandateops/cli": ["@mandateops/cli@0.7.36", "", { "optionalDependencies": { "@mandateops/cli-darwin-arm64": "0.7.36", "@mandateops/cli-linux-arm64": "0.7.36", "@mandateops/cli-linux-x64": "0.7.36" }, "bin": { "mandateops": "bin/mandateops.cjs" } }, "sha512-hn+eCqnptDGary8co+2nqcQEC2a3VwT/XRQRr8qJmAI/gvzZo/SJWAnWotYA6JwAwLNzrLyidQwOHbcXFUFLRg=="],
+
+    "@mandateops/cli-darwin-arm64": ["@mandateops/cli-darwin-arm64@0.7.36", "", { "os": "darwin", "cpu": "arm64" }, "sha512-im+GWp5MAznR+pAcBwtaYyxc42MVm3kdAiftZGjMZ5bC6QKSBbsdDrZHsLCk6SIL5aAzw1uKuxGXEXhqwDAr/w=="],
+
+    "@mandateops/cli-linux-arm64": ["@mandateops/cli-linux-arm64@0.7.36", "", { "os": "linux", "cpu": "arm64" }, "sha512-x4K59jXtRlaWH6A2TqeyjWBWae2huZy5lzPurGt0Vp+Lak2pHWX6kgovn7dZIzahJx1KwluOjoev6ovGZqb9sw=="],
+
+    "@mandateops/cli-linux-x64": ["@mandateops/cli-linux-x64@0.7.36", "", { "os": "linux", "cpu": "x64" }, "sha512-yYkBcnBtiOHIHjhrxYpp1pIkeFy6PyfEfgU5iXK3YOLwwPRjpR3y5nOM2wmxrPpJvWmm3kNAmrgrbqaEbRYjJg=="],
+  }
+}

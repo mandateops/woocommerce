@@ -1,0 +1,12 @@
+**
+!plugins/
+!plugins/woocommerce/
+!plugins/woocommerce/**
+!packages/
+!packages/php/
+!packages/php/**
+!audit/
+!audit/bridge.php
+!audit/setup.php
+!audit/start.sh
+!audit/woocommerce-gateway-stripe.zip

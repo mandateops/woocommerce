@@ -1,0 +1,9 @@
+{
+  "name": "woocommerce-mandateops-audit",
+  "private": true,
+  "scripts": { "test:audit": "bun test --timeout 300000" },
+  "devDependencies": {
+    "@mandateops/audit": "0.7.36",
+    "@mandateops/cli": "0.7.36"
+  }
+}
